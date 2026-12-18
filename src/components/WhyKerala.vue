@@ -1,6 +1,5 @@
 <template>
   <section id="why-kerala" class="section section-dark bg-section">
-    <!-- Background overlay -->
     <div class="bg-overlay"></div>
 
     <div class="container content-wrapper">
@@ -9,163 +8,69 @@
         <span class="subtitle">Why Choose Us</span>
         <h2>Discover <span class="text-gradient">Kerala</span></h2>
         <p class="text-muted">
-          God's Own Country - Where world-class healthcare meets ancient healing traditions
+          God's Own Country, where 5000 years of Ayurvedic wisdom meet internationally
+          accredited modern medicine.
         </p>
       </div>
 
-      <!-- Features -->
-      <div class="features-grid">
-        <div
-          v-for="(feature, index) in features"
-          :key="index"
-          class="feature-card glass-card"
+      <!-- Two healing pillars -->
+      <div class="pillars">
+        <article
+          v-for="pillar in pillars"
+          :key="pillar.title"
+          class="pillar"
+          :class="`pillar--${pillar.tone}`"
         >
-          <div class="feature-icon">{{ feature.icon }}</div>
-          <h3 class="feature-title">{{ feature.title }}</h3>
-          <p class="feature-desc">{{ feature.description }}</p>
-        </div>
-      </div>
-
-      <!-- Healing Excellence Introduction -->
-      <div class="healing-intro">
-        <h3 class="healing-intro-title">
-          <span class="text-gradient">Kerala:</span> Where Ancient Wisdom Meets Modern Science
-        </h3>
-        <p class="healing-intro-text">
-          Experience the best of both worlds - authentic 5000-year-old Ayurvedic traditions 
-          combined with cutting-edge medical technology. Only in God's Own Country.
-        </p>
-      </div>
-
-      <!-- Dual Healing Sections -->
-      <div class="dual-healing-container">
-        <!-- Ayurveda Section -->
-        <div class="healing-section ayurveda-section">
-          <div class="healing-header">
-            <div class="healing-badge ayurveda-badge">
-              <span class="badge-icon">🪷</span>
-              <span class="badge-text">Ancient Wisdom</span>
-            </div>
-            <h3 class="healing-title">Authentic Ayurveda</h3>
-            <p class="healing-subtitle">5000+ Years of Natural Healing</p>
-          </div>
-
-          <div class="healing-image-gallery">
-            <div class="gallery-main">
-              <img :src="ayurvedaImg2" alt="Ayurvedic Care" class="gallery-image main-image" />
-              <div class="image-overlay">
-                <span class="overlay-text">Traditional Ayurvedic Healing</span>
-              </div>
-            </div>
-            <div class="gallery-secondary">
-              <div class="stats-card">
-                <div class="stat-item-mini">
-                  <span class="stat-number-mini">5000+</span>
-                  <span class="stat-label-mini">Years Old</span>
-                </div>
-                <div class="stat-item-mini">
-                  <span class="stat-number-mini">100%</span>
-                  <span class="stat-label-mini">Natural</span>
-                </div>
+          <div class="pillar-media">
+            <img :src="pillar.image" :alt="pillar.title" loading="lazy" />
+            <span class="pillar-tag">{{ pillar.tag }}</span>
+            <div class="pillar-stats">
+              <div v-for="stat in pillar.stats" :key="stat.label" class="pillar-stat">
+                <strong>{{ stat.value }}</strong>
+                <span>{{ stat.label }}</span>
               </div>
             </div>
           </div>
 
-          <div class="healing-content">
-            <p class="healing-description">
-              Kerala is the birthplace of authentic Ayurveda, offering natural and holistic healing 
-              that treats the root cause, not just symptoms. Experience time-tested therapies in 
-              their most authentic form.
-            </p>
-            <ul class="healing-benefits">
-              <li><span class="benefit-icon">✦</span> Natural healing with zero side effects</li>
-              <li><span class="benefit-icon">✦</span> Boosts immunity and longevity</li>
-              <li><span class="benefit-icon">✦</span> Effective for chronic diseases</li>
-              <li><span class="benefit-icon">✦</span> Mind-body balance & mental wellness</li>
-              <li><span class="benefit-icon">✦</span> Detoxification and rejuvenation</li>
-              <li><span class="benefit-icon">✦</span> Personalized treatment protocols</li>
+          <div class="pillar-body">
+            <h3 class="pillar-title">{{ pillar.title }}</h3>
+            <p class="pillar-desc">{{ pillar.description }}</p>
+            <ul class="pillar-list">
+              <li v-for="point in pillar.points" :key="point">{{ point }}</li>
             </ul>
           </div>
-        </div>
+        </article>
 
-        <!-- Central Connector -->
-        <div class="healing-connector">
-          <div class="connector-line connector-top"></div>
-          <div class="connector-badge">
-            <div class="connector-icon">
-              <span class="icon-plus">+</span>
-            </div>
-            <p class="connector-text">
-              <strong>Best of Both Worlds</strong>
-              <span>Only in Kerala</span>
-            </p>
-          </div>
-          <div class="connector-line connector-bottom"></div>
-        </div>
+        <div class="pillars-join" aria-hidden="true">+</div>
+      </div>
 
-        <!-- Modern Healthcare Section -->
-        <div class="healing-section healthcare-section">
-          <div class="healing-header">
-            <div class="healing-badge healthcare-badge">
-              <span class="badge-icon">🏥</span>
-              <span class="badge-text">Modern Science</span>
-            </div>
-            <h3 class="healing-title">World-Class Healthcare</h3>
-            <p class="healing-subtitle">Internationally Accredited Excellence</p>
-          </div>
-
-          <div class="healing-image-gallery">
-            <div class="gallery-main">
-              <img :src="modernHealthcareImg" alt="Modern Healthcare" class="gallery-image main-image" />
-              <div class="image-overlay">
-                <span class="overlay-text">Advanced Technology</span>
-              </div>
-            </div>
-            <div class="gallery-secondary">
-              <div class="stats-card">
-                <div class="stat-item-mini">
-                  <span class="stat-number-mini">100%</span>
-                  <span class="stat-label-mini">Certified</span>
-                </div>
-                <div class="stat-item-mini">
-                  <span class="stat-number-mini">25-60%</span>
-                  <span class="stat-label-mini">Cost Savings</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="healing-content">
-            <p class="healing-description">
-              Kerala boasts internationally accredited hospitals with cutting-edge technology and 
-              globally trained specialists. Experience world-class medical care at a fraction of 
-              Western costs.
-            </p>
-            <ul class="healing-benefits">
-              <li><span class="benefit-icon">✦</span> JCI & NABH accredited hospitals</li>
-              <li><span class="benefit-icon">✦</span> State-of-the-art medical technology</li>
-              <li><span class="benefit-icon">✦</span> Internationally trained specialists</li>
-              <li><span class="benefit-icon">✦</span> Advanced surgical procedures</li>
-              <li><span class="benefit-icon">✦</span> Comprehensive diagnostic facilities</li>
-              <li><span class="benefit-icon">✦</span> Transparent pricing & ethical care</li>
-            </ul>
+      <!-- Patient advantages -->
+      <div class="advantages">
+        <div v-for="item in advantages" :key="item.title" class="advantage">
+          <span class="advantage-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path v-for="(d, i) in item.icon" :key="i" :d="d" />
+            </svg>
+          </span>
+          <div>
+            <h4 class="advantage-title">{{ item.title }}</h4>
+            <p class="advantage-desc">{{ item.description }}</p>
           </div>
         </div>
       </div>
 
-      <!-- Bottom CTA -->
-      <div class="healing-cta">
-        <div class="cta-content">
+      <!-- CTA -->
+      <div class="kerala-cta">
+        <div>
           <h4 class="cta-title">Experience the Kerala Advantage</h4>
           <p class="cta-text">
-            The only destination where you can combine Ayurvedic rejuvenation with advanced medical treatments, 
-            all while recovering in paradise.
+            Combine Ayurvedic rejuvenation with advanced medical treatment, and recover in paradise.
           </p>
-          <a href="#packages" class="cta-button">
-            <span>Explore Our Packages</span>
-            <span class="button-arrow">→</span>
-          </a>
         </div>
+        <a href="#packages" class="cta-button">
+          Explore Our Packages <span class="button-arrow">→</span>
+        </a>
       </div>
     </div>
   </section>
@@ -173,59 +78,82 @@
 
 <script setup>
 import modernHealthcareImg from '../assets/images/modern healt care.jpg'
-import ayurvedaImg2 from '../assets/images/aurveda care2.jpg'
+import ayurvedaImg from '../assets/images/aurveda care2.jpg'
 
-const features = [
+const pillars = [
   {
-    icon: '💰',
+    tone: 'ayurveda',
+    tag: 'Ancient Wisdom',
+    title: 'Authentic Ayurveda',
+    image: ayurvedaImg,
+    stats: [
+      { value: '5000+', label: 'Years Old' },
+      { value: '100%', label: 'Natural' }
+    ],
+    description:
+      'Kerala is the birthplace of authentic Ayurveda: holistic, time-tested therapies that treat the root cause, not just the symptoms.',
+    points: [
+      'Natural healing, no side effects',
+      'Effective for chronic diseases',
+      'Detox, immunity & rejuvenation',
+      'Mind-body balance & wellness',
+      'Personalized treatment protocols',
+      'Boosts longevity'
+    ]
+  },
+  {
+    tone: 'healthcare',
+    tag: 'Modern Science',
+    title: 'World-Class Healthcare',
+    image: modernHealthcareImg,
+    stats: [
+      { value: '100%', label: 'Certified' },
+      { value: 'Up to 60%', label: 'Cost Savings' }
+    ],
+    description:
+      'Internationally accredited hospitals with cutting-edge technology and globally trained specialists, at a fraction of Western costs.',
+    points: [
+      'JCI & NABH accredited hospitals',
+      'Internationally trained specialists',
+      'State-of-the-art technology',
+      'Advanced surgical procedures',
+      'Comprehensive diagnostics',
+      'Ethical, transparent care'
+    ]
+  }
+]
+
+const advantages = [
+  {
     title: 'Affordable Excellence',
-    description:
-      'World-class healthcare with internationally accredited hospitals at 50-60% lower cost than Western countries.'
+    description: 'Up to 60% lower cost than Western countries, with transparent pricing.',
+    icon: ['M12 2v20', 'M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6']
   },
   {
-    icon: '👨‍⚕️',
-    title: 'Expert Professionals',
-    description:
-      'Highly skilled doctors with global experience alongside holistic Ayurveda and wellness therapies.'
-  },
-  {
-    icon: '🏥',
     title: 'Specialized Treatments',
-    description:
-      'Excellence in dental, cardiac surgery, oncology, neurology, orthopedics, and fertility treatments with transparent pricing.'
+    description: 'Dental, cardiac, oncology, neurology, orthopedics and fertility care.',
+    icon: ['M22 12h-4l-3 9L9 3l-3 9H2']
   },
   {
-    icon: '🌴',
     title: 'Scenic Recovery',
-    description:
-      'Beaches, hill stations, and wellness resorts ideal for stress-free post-treatment recovery.'
+    description: 'Beaches, hill stations and wellness resorts for stress-free recuperation.',
+    icon: ['M3 20h18', 'M5 20l5-9 4 6 2-3 3 6', 'M17 4a2 2 0 1 0 0 4a2 2 0 1 0 0-4']
   },
   {
-    icon: '🗣️',
     title: 'Seamless Experience',
-    description:
-      'English-speaking staff, medical visa support, and serene recovery destinations for international patients.'
-  },
-  {
-    icon: '🤝',
-    title: 'Ethical Care',
-    description:
-      'High ethical standards, transparent pricing, and personalized care tailored to your needs.'
+    description: 'English-speaking staff and medical visa support for international patients.',
+    icon: ['M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20', 'M2 12h20', 'M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20']
   }
 ]
 </script>
 
 <style scoped>
-/* =========================
-   BACKGROUND IMAGE SECTION
-========================= */
-
+/* ===== Background ===== */
 .bg-section {
   position: relative;
   background-image: url('../assets/images/yoga6.jpg');
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
 }
 
 .bg-overlay {
@@ -234,9 +162,9 @@ const features = [
   z-index: 0;
   background: linear-gradient(
     135deg,
-    rgba(9, 18, 16, 0.92) 0%,
-    rgba(11, 138, 111, 0.55) 45%,
-    rgba(9, 18, 16, 0.92) 100%
+    rgba(9, 18, 16, 0.94) 0%,
+    rgba(11, 138, 111, 0.6) 50%,
+    rgba(9, 18, 16, 0.94) 100%
   );
 }
 
@@ -245,649 +173,353 @@ const features = [
   z-index: 1;
 }
 
-/* =========================
-   TEXT
-========================= */
-
 .section-header .text-muted {
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-/* =========================
-   FEATURES GRID
-========================= */
-
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-  gap: 1.5rem;
-  margin-bottom: var(--space-xl);
-}
-
-.feature-card {
-  text-align: center;
-  padding: 2.5rem 2rem;
-  transition: all var(--transition-base);
-}
-
-.feature-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(255, 255, 255, 0.3);
-  box-shadow: 0 20px 40px rgba(11, 138, 111, 0.25);
-}
-
-.feature-icon {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-}
-
-.feature-title {
-  font-size: 1.25rem;
-  margin-bottom: 0.75rem;
-  color: var(--color-white);
-}
-
-.feature-desc {
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.75);
-  line-height: 1.7;
-  margin: 0;
-}
-
-/* =========================
-   AYURVEDA SECTION
-========================= */
-
-/* Replaced with new Healing Excellence sections below */
-
-/* =========================
-   HEALING EXCELLENCE SECTIONS
-========================= */
-
-.healing-intro {
-  text-align: center;
-  max-width: 900px;
-  margin: 0 auto 4rem;
-  padding: 3rem 2rem;
-  background: linear-gradient(
-    135deg,
-    rgba(11, 138, 111, 0.15),
-    rgba(6, 110, 88, 0.08)
-  );
-  border-radius: var(--radius-lg);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.healing-intro-title {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700;
-  color: var(--color-white);
-  margin-bottom: 1rem;
-  line-height: 1.2;
-}
-
-.healing-intro-text {
-  font-size: 1.15rem;
-  color: rgba(255, 255, 255, 0.85);
-  line-height: 1.7;
-  margin: 0;
-}
-
-/* Dual Healing Container */
-.dual-healing-container {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 2rem;
-  align-items: start;
-  margin-bottom: 4rem;
-}
-
-/* Individual Healing Section */
-.healing-section {
-  background: linear-gradient(
-    135deg,
-    rgba(11, 138, 111, 0.2),
-    rgba(6, 110, 88, 0.1)
-  );
-  border-radius: var(--radius-lg);
-  padding: 3rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+/* ===== Pillars ===== */
+.pillars {
   position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.pillar {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.pillar:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.pillar-media {
+  position: relative;
+  height: 190px;
   overflow: hidden;
 }
 
-.healing-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #4fbdb0, transparent);
-  transform: scaleX(0);
+.pillar-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: transform 0.6s ease;
 }
 
-.healing-section:hover::before {
-  transform: scaleX(1);
+.pillar:hover .pillar-media img {
+  transform: scale(1.05);
 }
 
-.healing-section:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 25px 60px rgba(11, 138, 111, 0.3);
-  border-color: rgba(255, 255, 255, 0.2);
+.pillar-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 14, 12, 0.85) 0%, transparent 60%);
 }
 
-/* Healing Header */
-.healing-header {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-
-.healing-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1.5rem;
+.pillar-tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1;
+  padding: 0.35rem 0.9rem;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.7rem;
   font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 1rem;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
-.ayurveda-badge {
-  background: linear-gradient(135deg, #f4c97a, #ffe2b3);
+.pillar--ayurveda .pillar-tag {
+  background: #f4c97a;
   color: #1c2d2a;
 }
 
-.healthcare-badge {
-  background: linear-gradient(135deg, #4fbdb0, #66d4c7);
-  color: #ffffff;
+.pillar--healthcare .pillar-tag {
+  background: #4fbdb0;
+  color: #fff;
 }
 
-.badge-icon {
-  font-size: 1.2rem;
+.pillar-stats {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1rem;
+  z-index: 1;
+  display: flex;
+  gap: 1.75rem;
 }
 
-.badge-text {
-  font-size: 0.75rem;
+.pillar-stat {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
 }
 
-.healing-title {
-  font-size: 2.2rem;
-  font-weight: 700;
+.pillar-stat strong {
+  font-size: 1.35rem;
+  color: #fff;
+}
+
+.pillar--ayurveda .pillar-stat strong {
+  color: #f4c97a;
+}
+
+.pillar--healthcare .pillar-stat strong {
+  color: #7fe0d4;
+}
+
+.pillar-stat span {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.pillar-body {
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.pillar-title {
+  font-size: 1.4rem;
   color: var(--color-white);
   margin-bottom: 0.5rem;
 }
 
-.healing-subtitle {
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.7);
-  font-weight: 500;
+.pillar-desc {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 1.1rem;
 }
 
-/* Image Gallery */
-.healing-image-gallery {
+.pillar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem 1.25rem;
 }
 
-.gallery-main {
+.pillar-list li {
   position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  height: 280px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  padding-left: 1.4rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
 }
 
-.gallery-secondary {
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  height: 140px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-}
-
-.gallery-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.gallery-main:hover .gallery-image,
-.gallery-secondary:hover .gallery-image {
-  transform: scale(1.1);
-}
-
-.image-overlay {
+.pillar-list li::before {
+  content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.7),
-    transparent 60%
-  );
-  display: flex;
-  align-items: flex-end;
-  padding: 1.5rem;
-  opacity: 0;
-  transition: opacity 0.4s ease;
+  left: 0;
+  top: 0.2em;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%231c2d2a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 80% no-repeat;
 }
 
-.gallery-main:hover .image-overlay,
-.gallery-secondary:hover .image-overlay {
-  opacity: 1;
+.pillar--ayurveda .pillar-list li::before {
+  background-color: #f4c97a;
 }
 
-.overlay-text {
-  color: white;
-  font-size: 1rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.pillar--healthcare .pillar-list li::before {
+  background-color: #7fe0d4;
 }
 
-/* Stats Card for Healthcare */
-.stats-card {
-  height: 100%;
-  background: linear-gradient(135deg, #1f7a6b, #4fbdb0);
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  padding: 1.5rem;
-  gap: 1rem;
-}
-
-/* Stats Card variation for Ayurveda */
-.ayurveda-section .stats-card {
-  background: linear-gradient(135deg, #f4c97a, #ffe2b3);
-}
-
-.ayurveda-section .stat-number-mini,
-.ayurveda-section .stat-label-mini {
-  color: #1c2d2a;
-}
-
-.stat-item-mini {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.stat-number-mini {
-  font-size: 1.5rem;
+.pillars-join {
+  position: absolute;
+  top: 190px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
   font-weight: 700;
-  color: white;
-  line-height: 1;
+  color: #1f7a6b;
+  background: linear-gradient(135deg, #f4c97a, #ffe2b3);
+  box-shadow: 0 0 0 6px rgba(9, 18, 16, 0.6), 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Advantages ===== */
+.advantages {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 2.5rem;
+}
+
+.advantage {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding: 1.5rem 1.25rem;
+}
+
+.advantage + .advantage {
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.advantage-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #f4c97a;
+  background: rgba(244, 201, 122, 0.12);
+  border: 1px solid rgba(244, 201, 122, 0.25);
+}
+
+.advantage-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.advantage-title {
+  font-size: 0.98rem;
+  color: var(--color-white);
   margin-bottom: 0.3rem;
 }
 
-.stat-label-mini {
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.9);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-/* Healing Content */
-.healing-content {
-  text-align: left;
-}
-
-.healing-description {
-  color: rgba(255, 255, 255, 0.85);
-  line-height: 1.7;
-  margin-bottom: 1.5rem;
-  font-size: 0.95rem;
-}
-
-.healing-benefits {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  list-style: none;
-  padding: 0;
-}
-
-.healing-benefits li {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 0.95rem;
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  transition: all 0.3s ease;
-  padding: 0.5rem;
-  border-radius: 8px;
-}
-
-.healing-benefits li:hover {
-  background: rgba(255, 255, 255, 0.05);
-  transform: translateX(8px);
-  color: rgba(255, 255, 255, 1);
-}
-
-.benefit-icon {
-  color: #f4c97a;
-  font-size: 1.1rem;
-  flex-shrink: 0;
-}
-
-/* Central Connector */
-.healing-connector {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 1rem;
-  min-width: 180px;
-}
-
-.connector-line {
-  width: 2px;
-  height: 80px;
-  background: linear-gradient(
-    180deg,
-    transparent,
-    rgba(244, 201, 122, 0.6),
-    transparent
-  );
-}
-
-.connector-badge {
-  background: linear-gradient(135deg, #f4c97a, #ffe2b3);
-  padding: 2rem 1.5rem;
-  border-radius: 20px;
-  text-align: center;
-  box-shadow: 0 15px 40px rgba(244, 201, 122, 0.4);
-  margin: 1rem 0;
-  animation: pulse-connector 3s ease-in-out infinite;
-  position: relative;
-}
-
-.connector-badge::before {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  background: linear-gradient(135deg, #f4c97a, #ffe2b3);
-  border-radius: 22px;
-  z-index: -1;
-  opacity: 0.3;
-  animation: pulse-glow 3s ease-in-out infinite;
-}
-
-@keyframes pulse-connector {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.3;
-  }
-  50% {
-    transform: scale(1.1);
-    opacity: 0.5;
-  }
-}
-
-.connector-icon {
-  width: 60px;
-  height: 60px;
-  background: white;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 1rem;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-}
-
-.icon-plus {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #1f7a6b;
-  line-height: 1;
-}
-
-.connector-text {
+.advantage-desc {
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
   margin: 0;
+}
+
+/* ===== CTA ===== */
+.kerala-cta {
   display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.connector-text strong {
-  font-size: 1rem;
-  color: #1c2d2a;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.connector-text span {
-  font-size: 0.8rem;
-  color: #1f7a6b;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-/* Healing CTA */
-.healing-cta {
-  background: linear-gradient(135deg, #1f7a6b, #4fbdb0);
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.75rem 2.25rem;
   border-radius: var(--radius-lg);
-  padding: 4rem 3rem;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.healing-cta::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  right: -50%;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent);
-  animation: rotate-slow 20s linear infinite;
-}
-
-@keyframes rotate-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.cta-content {
-  position: relative;
-  z-index: 2;
+  background: linear-gradient(135deg, #1f7a6b, #4fbdb0);
 }
 
 .cta-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: white;
-  margin-bottom: 1rem;
+  font-size: 1.35rem;
+  color: #fff;
+  margin-bottom: 0.25rem;
 }
 
 .cta-text {
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   color: rgba(255, 255, 255, 0.9);
-  max-width: 700px;
-  margin: 0 auto 2rem;
-  line-height: 1.7;
+  margin: 0;
 }
 
 .cta-button {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 1rem;
-  background: linear-gradient(135deg, #f4c97a, #ffe2b3);
-  color: #1c2d2a;
-  padding: 1rem 2.5rem;
+  gap: 0.6rem;
+  padding: 0.85rem 1.75rem;
   border-radius: 999px;
-  font-size: 1.05rem;
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.3s ease;
-  box-shadow: 0 8px 25px rgba(244, 201, 122, 0.4);
+  color: #1c2d2a;
+  background: linear-gradient(135deg, #f4c97a, #ffe2b3);
+  box-shadow: 0 8px 22px rgba(244, 201, 122, 0.35);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
 .cta-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 35px rgba(244, 201, 122, 0.6);
-  background: linear-gradient(135deg, #ffe2b3, #f4c97a);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(244, 201, 122, 0.5);
 }
 
 .button-arrow {
-  font-size: 1.5rem;
-  transition: transform 0.3s ease;
+  transition: transform var(--transition-base);
 }
 
 .cta-button:hover .button-arrow {
-  transform: translateX(5px);
+  transform: translateX(4px);
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* ===== Responsive ===== */
+@media (max-width: 1100px) {
+  .advantages {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-@media (max-width: 968px) {
-  .dual-healing-container {
+  .advantage:nth-child(3) {
+    border-left: none;
+  }
+
+  .advantage:nth-child(n + 3) {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+}
+
+@media (max-width: 900px) {
+  .pillars {
     grid-template-columns: 1fr;
-    gap: 3rem;
   }
 
-  .healing-connector {
-    flex-direction: row;
-    padding: 2rem 0;
-    min-width: auto;
+  .pillars-join {
+    display: none;
   }
 
-  .connector-line {
-    width: 60px;
-    height: 2px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(244, 201, 122, 0.6),
-      transparent
-    );
-  }
-
-  .connector-badge {
-    padding: 1.5rem 2rem;
-  }
-
-  .healing-section {
-    padding: 2rem;
-  }
-
-  .healing-intro {
-    padding: 2rem 1.5rem;
-    margin-bottom: 3rem;
-  }
-
-  .healing-cta {
-    padding: 3rem 2rem;
-  }
-
-  .gallery-main {
-    height: 220px;
-  }
-
-  .gallery-secondary {
-    height: 120px;
+  .kerala-cta {
+    flex-direction: column;
+    text-align: center;
   }
 }
 
-@media (max-width: 640px) {
-  .healing-intro-title {
-    font-size: 1.75rem;
+@media (max-width: 560px) {
+  .pillar-media {
+    height: 160px;
   }
 
-  .healing-title {
-    font-size: 1.8rem;
+  .pillar-body {
+    padding: 1.25rem;
   }
 
-  .healing-section {
-    padding: 1.5rem;
+  .pillar-list {
+    grid-template-columns: 1fr;
   }
 
-  .connector-badge {
-    padding: 1.2rem 1.5rem;
+  .advantages {
+    grid-template-columns: 1fr;
   }
 
-  .connector-icon {
-    width: 50px;
-    height: 50px;
+  .advantage + .advantage {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
 
-  .icon-plus {
-    font-size: 2rem;
+  .advantage {
+    padding: 1.1rem 0.25rem;
   }
 
-  .cta-title {
-    font-size: 1.5rem;
-  }
-
-  .cta-text {
-    font-size: 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .feature-card {
-    padding: 2rem 1.25rem;
-  }
-
-  .healing-cta {
-    padding: 2.5rem 1.5rem;
-  }
-
-  .cta-button {
-    padding: 0.9rem 1.75rem;
-    font-size: 0.95rem;
-  }
-
-  .healing-intro-title {
-    font-size: 1.5rem;
-  }
-
-  .healing-title {
-    font-size: 1.5rem;
-  }
-
-  .gallery-main {
-    height: 180px;
-  }
-
-  .gallery-secondary {
-    height: 110px;
-  }
-
-  .stats-card {
-    flex-direction: row;
-  }
-
-  .connector-badge {
-    padding: 1rem 1.25rem;
+  .kerala-cta {
+    padding: 1.5rem 1.25rem;
   }
 }
 </style>

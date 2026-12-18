@@ -1,53 +1,45 @@
 <template>
-  <section class="section culture-discover-section">
+  <section id="culture" class="section culture-discover-section">
     <div class="container">
-      <div class="section-wrapper">
-        <!-- Left: 3D Luminous Switch Component -->
-        <div class="discover-trigger">
-          <div class="trigger-content">
-            <h2 class="trigger-title">Discover Kerala's <span class="text-gradient">Rich Heritage</span></h2>
-            <p class="trigger-subtitle">Unveil the vibrant culture and exquisite cuisine</p>
-            
-            <!-- 3D Switch Button -->
-            <div class="switch-container" @click="openModal">
-              <div class="switch-glow"></div>
-              <div class="switch-button">
-                <div class="switch-track">
-                  <div class="switch-thumb">
-                    <span class="switch-icon">✨</span>
-                  </div>
-                </div>
-                <span class="switch-label">Swipe to Explore</span>
-              </div>
-            </div>
-          </div>
+      <div class="heritage-panel">
+        <!-- Left: intro + action -->
+        <div class="heritage-intro">
+          <span class="heritage-label">Culture &amp; Cuisine</span>
+          <h2 class="heritage-title">Kerala's <span class="text-gradient">Rich Heritage</span></h2>
+          <p class="heritage-subtitle">
+            Ancient art forms, colourful festivals, warm hospitality and spice-rich cuisine:
+            a cultural experience woven into every healing journey.
+          </p>
+          <button type="button" class="heritage-btn" @click="openModal">
+            Explore Culture &amp; Cuisine <span class="heritage-btn-arrow">→</span>
+          </button>
         </div>
 
-        <!-- Right: Living Heritage Orbit -->
-        <div class="globe-section">
-          <div class="culture-orbit">
-            <div class="orbit-ring ring-outer"></div>
-            <div class="orbit-ring ring-inner"></div>
-
-            <div class="orbit-center">
-              <span class="orbit-center-icon">🪔</span>
-              <span class="orbit-center-label">Living<br />Heritage</span>
-            </div>
-
-            <div class="orbit-group">
-              <div
-                class="orbit-item"
-                v-for="(item, index) in heritageItems"
-                :key="item.label"
-                :style="{ transform: `rotate(${index * (360 / heritageItems.length)}deg) translateX(var(--orbit-radius)) rotate(${-index * (360 / heritageItems.length)}deg)` }"
-              >
-                <div class="orbit-item-inner">
-                  <span class="orbit-icon">{{ item.icon }}</span>
-                  <span class="orbit-label">{{ item.label }}</span>
-                </div>
+        <!-- Right: heritage highlights -->
+        <div class="heritage-stage">
+          <ul class="heritage-grid">
+            <li
+              v-for="(item, i) in heritageItems"
+              :key="item.label"
+              class="heritage-tile"
+              :class="`tone-${item.tone}`"
+              :style="{ '--delay': `${i * 0.35}s` }"
+              @mousemove="tilt"
+              @mouseleave="resetTilt"
+            >
+              <div class="tile-card">
+                <span class="tile-shine"></span>
+                <span class="tile-gem">
+                  <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path v-for="(d, k) in icons[item.icon]" :key="k" :d="d" />
+                  </svg>
+                </span>
+                <span class="tile-name">{{ item.label }}</span>
+                <span class="tile-tag">{{ item.tag }}</span>
               </div>
-            </div>
-          </div>
+            </li>
+          </ul>
         </div>
       </div>
 
@@ -68,7 +60,12 @@
                   
                   <div class="culture-highlights">
                     <div class="culture-item" v-for="(item, index) in cultureItems" :key="index" :style="{ animationDelay: `${index * 0.1}s` }">
-                      <span class="culture-icon">{{ item.icon }}</span>
+                      <span class="culture-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path v-for="(d, k) in icons[item.icon]" :key="k" :d="d" />
+                        </svg>
+                      </span>
                       <div>
                         <h4>{{ item.title }}</h4>
                         <p>{{ item.description }}</p>
@@ -103,29 +100,90 @@ import { ref } from 'vue'
 
 const isModalOpen = ref(false)
 
+// Line icons (24×24 SVG paths) in place of emoji
+const icons = {
+  mask: [
+    'M5 4h14v7a7 7 0 0 1-14 0V4z',
+    'M8.5 9.5c.6-.6 1.4-.6 2 0',
+    'M13.5 9.5c.6-.6 1.4-.6 2 0',
+    'M9 14.5c1.7 1.4 4.3 1.4 6 0',
+    'M12 1.5v2.5'
+  ],
+  boat: [
+    'M3 13h18l-2.5 4h-13L3 13z',
+    'M6 13V9.5L12 7l6 2.5V13',
+    'M2 21c1.7 0 1.7-1 3.3-1s1.7 1 3.4 1 1.7-1 3.3-1 1.7 1 3.3 1 1.7-1 3.4-1 1.6 1 3.3 1'
+  ],
+  leaf: [
+    'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z',
+    'M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'
+  ],
+  flower: [
+    'M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
+    'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18',
+    'M12 3v6', 'M12 15v6', 'M3 12h6', 'M15 12h6',
+    'M5.6 5.6l4.3 4.3', 'M14.1 14.1l4.3 4.3', 'M18.4 5.6l-4.3 4.3', 'M9.9 14.1l-4.3 4.3'
+  ],
+  lamp: [
+    'M12 2.5c1.4 1.6 1.4 3 0 4.3-1.4-1.3-1.4-2.7 0-4.3z',
+    'M5.5 9h13l-1.8 3.2H7.3L5.5 9z',
+    'M12 12.2v5.8',
+    'M8 21.5h8l-1-3.5H9l-1 3.5z'
+  ],
+  bowl: [
+    'M3.5 12h17a8.5 8.5 0 0 1-17 0z',
+    'M9 3.5c-1 1.4 1 2.6 0 4',
+    'M12 2.5c-1 1.4 1 2.6 0 4',
+    'M15 3.5c-1 1.4 1 2.6 0 4'
+  ],
+  heart: [
+    'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z'
+  ]
+}
+
 const cultureItems = [
-  { icon: '🎭', title: 'Ancient Art Forms', description: 'Kathakali, Mohiniyattam, and Theyyam performances' },
-  { icon: '🎉', title: 'Vibrant Festivals', description: 'Onam, Eid, Christmas celebrated together' },
-  { icon: '🌿', title: 'Living Traditions', description: 'Ayurveda, spice cultivation, martial arts' },
-  { icon: '🤝', title: 'Warm Hospitality', description: 'Harmonious blend of Hindu, Muslim, and Christian communities' }
+  { icon: 'mask', title: 'Ancient Art Forms', description: 'Kathakali, Mohiniyattam, and Theyyam performances' },
+  { icon: 'flower', title: 'Vibrant Festivals', description: 'Onam, Eid, Christmas celebrated together' },
+  { icon: 'leaf', title: 'Living Traditions', description: 'Ayurveda, spice cultivation, martial arts' },
+  { icon: 'heart', title: 'Warm Hospitality', description: 'Harmonious blend of Hindu, Muslim, and Christian communities' }
 ]
 
 const heritageItems = [
-  { icon: '🎭', label: 'Kathakali' },
-  { icon: '🛶', label: 'Backwaters' },
-  { icon: '🌿', label: 'Ayurveda' },
-  { icon: '🎉', label: 'Onam' },
-  { icon: '🐘', label: 'Festivals' },
-  { icon: '🍛', label: 'Sadya Feast' }
+  { icon: 'mask', label: 'Kathakali', tag: 'Dance-drama', tone: 'gold' },
+  { icon: 'boat', label: 'Backwaters', tag: 'Houseboat calm', tone: 'teal' },
+  { icon: 'leaf', label: 'Ayurveda', tag: '5000-year healing', tone: 'green' },
+  { icon: 'flower', label: 'Onam', tag: 'Harvest festival', tone: 'gold' },
+  { icon: 'lamp', label: 'Festivals', tag: 'Temple traditions', tone: 'teal' },
+  { icon: 'bowl', label: 'Sadya Feast', tag: 'Banana-leaf feast', tone: 'green' }
 ]
 
+// 3D tilt that follows the pointer
+const tilt = (e) => {
+  const el = e.currentTarget
+  const r = el.getBoundingClientRect()
+  const x = (e.clientX - r.left) / r.width
+  const y = (e.clientY - r.top) / r.height
+  el.style.setProperty('--ry', `${(x - 0.5) * 22}deg`)
+  el.style.setProperty('--rx', `${(0.5 - y) * 22}deg`)
+  el.style.setProperty('--mx', `${x * 100}%`)
+  el.style.setProperty('--my', `${y * 100}%`)
+  el.classList.add('is-tilting')
+}
+
+const resetTilt = (e) => {
+  const el = e.currentTarget
+  el.style.setProperty('--ry', '0deg')
+  el.style.setProperty('--rx', '0deg')
+  el.classList.remove('is-tilting')
+}
+
 const foodItems = [
-  '🍛 Beef curry, spicy chicken, mutton porotta',
-  '🦐 Fish curry, prawns in coconut gravies',
-  '🍌 Kerala Sadya vegetarian feast',
-  '🥘 Kozhikode-style biryani',
-  '🍘 Banana chips, cutlets, samosas',
-  '🥮 Thalasseri chicken & mutton rolls'
+  'Beef curry, spicy chicken, mutton porotta',
+  'Fish curry, prawns in coconut gravies',
+  'Kerala Sadya vegetarian feast',
+  'Kozhikode-style biryani',
+  'Banana chips, cutlets, samosas',
+  'Thalasseri chicken & mutton rolls'
 ]
 
 const openModal = () => {
@@ -142,348 +200,257 @@ const closeModal = () => {
 
 <style scoped>
 .culture-discover-section {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   position: relative;
   overflow: hidden;
-  padding: 4rem 2rem;
+  padding: 4.5rem 2rem;
+  background: linear-gradient(135deg, #0f1a18 0%, #12241f 55%, #0f1a18 100%);
 }
 
 .culture-discover-section::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: 
-    radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 80% 50%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
-  animation: pulse-bg 8s ease-in-out infinite;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 30%, rgba(79, 189, 176, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 85% 70%, rgba(244, 201, 122, 0.12) 0%, transparent 45%);
+  pointer-events: none;
 }
 
-@keyframes pulse-bg {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
-}
-
-.section-wrapper {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
-  max-width: 1400px;
-  width: 100%;
+.heritage-panel {
   position: relative;
   z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
 }
 
-.discover-trigger {
-  text-align: center;
+.heritage-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #f4c97a;
+  margin-bottom: 0.6rem;
 }
 
-.trigger-content {
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.trigger-title {
-  font-size: 3.5rem;
+.heritage-title {
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
   font-weight: 700;
   color: #fff;
-  margin-bottom: 1rem;
-  text-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
   line-height: 1.2;
+  margin-bottom: 0.9rem;
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  background: linear-gradient(120deg, #4fbdb0, #f4c97a);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.trigger-subtitle {
-  font-size: 1.25rem;
-  color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 3rem;
+.heritage-subtitle {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 520px;
+  margin-bottom: 1.6rem;
 }
 
-/* 3D Switch Component */
-.switch-container {
-  position: relative;
-  display: inline-block;
+.heritage-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.75rem;
+  border: none;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1c2d2a;
+  background: linear-gradient(135deg, #f4c97a, #ffe2b3);
+  box-shadow: 0 8px 22px rgba(244, 201, 122, 0.3);
   cursor: pointer;
-  perspective: 1000px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.switch-glow {
+.heritage-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(244, 201, 122, 0.45);
+}
+
+.heritage-btn-arrow {
+  transition: transform 0.3s ease;
+}
+
+.heritage-btn:hover .heritage-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ===== 3D Heritage Tiles ===== */
+.heritage-stage {
+  position: relative;
+  perspective: 1100px;
+}
+
+/* soft glowing floor under the tiles */
+.heritage-stage::before {
+  content: '';
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.4) 0%, transparent 70%);
-  border-radius: 50%;
-  animation: glow-pulse 2s ease-in-out infinite;
+  left: 8%;
+  right: 8%;
+  bottom: -28px;
+  height: 60px;
+  background: radial-gradient(ellipse at center, rgba(79, 189, 176, 0.35), transparent 70%);
+  filter: blur(18px);
   pointer-events: none;
 }
 
-@keyframes glow-pulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
-  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
-}
-
-.switch-button {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.switch-track {
-  width: 200px;
-  height: 100px;
-  background: linear-gradient(145deg, #1e293b, #0f172a);
-  border-radius: 50px;
-  padding: 10px;
-  box-shadow: 
-    inset 0 4px 10px rgba(0, 0, 0, 0.5),
-    0 0 20px rgba(139, 92, 246, 0.3),
-    0 0 40px rgba(236, 72, 153, 0.2);
-  position: relative;
-  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+.heritage-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  transform: rotateX(8deg) rotateY(-8deg);
   transform-style: preserve-3d;
 }
 
-.switch-container:hover .switch-track {
-  transform: rotateY(10deg) rotateX(5deg);
-  box-shadow: 
-    inset 0 4px 10px rgba(0, 0, 0, 0.5),
-    0 0 30px rgba(139, 92, 246, 0.5),
-    0 0 60px rgba(236, 72, 153, 0.4);
+.heritage-tile {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --accent: 79, 189, 176;
+  transform-style: preserve-3d;
+  animation: tile-bob 6s ease-in-out infinite;
+  animation-delay: var(--delay);
 }
 
-.switch-thumb {
-  width: 80px;
-  height: 80px;
-  background: linear-gradient(145deg, #8b5cf6, #ec4899);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 
-    0 8px 20px rgba(139, 92, 246, 0.6),
-    0 0 40px rgba(236, 72, 153, 0.4),
-    inset 0 -2px 10px rgba(0, 0, 0, 0.3);
-  animation: float 3s ease-in-out infinite;
-  transition: all 0.3s ease;
+.heritage-tile.tone-gold { --accent: 244, 201, 122; }
+.heritage-tile.tone-teal { --accent: 79, 189, 176; }
+.heritage-tile.tone-green { --accent: 134, 214, 120; }
+
+@keyframes tile-bob {
+  0%, 100% { transform: translateZ(0) translateY(0); }
+  50% { transform: translateZ(14px) translateY(-6px); }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-
-.switch-container:hover .switch-thumb {
-  transform: scale(1.1) translateY(-5px);
-  box-shadow: 
-    0 12px 30px rgba(139, 92, 246, 0.8),
-    0 0 60px rgba(236, 72, 153, 0.6),
-    inset 0 -2px 10px rgba(0, 0, 0, 0.3);
-}
-
-.switch-icon {
-  font-size: 2rem;
-  animation: sparkle 2s ease-in-out infinite;
-}
-
-@keyframes sparkle {
-  0%, 100% { transform: rotate(0deg) scale(1); }
-  25% { transform: rotate(-10deg) scale(1.1); }
-  75% { transform: rotate(10deg) scale(1.1); }
-}
-
-.switch-label {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #fff;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  text-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
-  animation: label-glow 2s ease-in-out infinite;
-}
-
-@keyframes label-glow {
-  0%, 100% { opacity: 0.7; }
-  50% { opacity: 1; }
-}
-
-/* Globe Section */
-.globe-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Living Heritage Orbit */
-.culture-orbit {
-  position: relative;
-  width: 560px;
-  height: 560px;
-  --orbit-radius: 215px;
-}
-
-.orbit-ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.ring-outer {
-  width: 520px;
-  height: 520px;
-  transform: translate(-50%, -50%);
-  border: 1px dashed rgba(255, 215, 0, 0.18);
-  animation: ring-spin 50s linear infinite;
-}
-
-.ring-inner {
-  width: 380px;
-  height: 380px;
-  transform: translate(-50%, -50%);
-  border: 1px dashed rgba(139, 92, 246, 0.2);
-  animation: ring-spin 35s linear infinite reverse;
-}
-
-@keyframes ring-spin {
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-.orbit-center {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 3;
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #1e293b, #0f172a);
-  border: 2px solid rgba(255, 215, 0, 0.35);
-  box-shadow:
-    0 0 40px rgba(139, 92, 246, 0.5),
-    0 0 80px rgba(236, 72, 153, 0.3),
-    inset 0 0 30px rgba(255, 255, 255, 0.05);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  animation: center-pulse 4s ease-in-out infinite;
-}
-
-@keyframes center-pulse {
-  0%, 100% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.5), 0 0 80px rgba(236, 72, 153, 0.3), inset 0 0 30px rgba(255, 255, 255, 0.05); }
-  50% { box-shadow: 0 0 60px rgba(139, 92, 246, 0.7), 0 0 110px rgba(236, 72, 153, 0.5), inset 0 0 30px rgba(255, 255, 255, 0.08); }
-}
-
-.orbit-center-icon {
-  font-size: 3.2rem;
-  line-height: 1;
-  filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.6));
-  animation: flicker 2s ease-in-out infinite;
-}
-
-@keyframes flicker {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.85; transform: scale(1.08); }
-}
-
-.orbit-center-label {
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #fff;
-  text-align: center;
-  line-height: 1.3;
-  opacity: 0.85;
-}
-
-.orbit-group {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  animation: orbit-spin 34s linear infinite;
-}
-
-@keyframes orbit-spin {
-  to { transform: rotate(360deg); }
-}
-
-.orbit-item {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-}
-
-.orbit-item-inner {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3rem;
-  background: rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 18px;
-  padding: 0.85rem 0.9rem;
-  min-width: 88px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-  animation: orbit-counter 34s linear infinite;
-  transition: background 0.3s ease, border-color 0.3s ease;
-}
-
-@keyframes orbit-counter {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(-360deg); }
-}
-
-.orbit-item-inner:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 215, 0, 0.4);
-}
-
-.culture-orbit:hover .orbit-group,
-.culture-orbit:hover .orbit-item-inner {
+.heritage-tile.is-tilting {
   animation-play-state: paused;
 }
 
-.orbit-icon {
-  font-size: 1.7rem;
-  line-height: 1;
-  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.3));
+.tile-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1.35rem 0.75rem 1.15rem;
+  border-radius: 18px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 55%),
+    linear-gradient(160deg, rgba(var(--accent), 0.16), rgba(10, 22, 20, 0.6));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 -10px 20px rgba(0, 0, 0, 0.25) inset,
+    0 14px 28px rgba(0, 0, 0, 0.4);
 }
 
-.orbit-label {
-  font-size: 0.68rem;
-  font-weight: 600;
+.heritage-tile.is-tilting .tile-card {
+  transition: transform 0.08s linear, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.heritage-tile:hover .tile-card {
+  border-color: rgba(var(--accent), 0.6);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 -10px 20px rgba(0, 0, 0, 0.2) inset,
+    0 24px 45px rgba(0, 0, 0, 0.45),
+    0 0 30px rgba(var(--accent), 0.35);
+}
+
+/* glossy light that follows the pointer */
+.tile-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.28), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.heritage-tile:hover .tile-shine {
+  opacity: 1;
+}
+
+/* raised 3D gem holding the icon */
+.tile-gem {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 0.3rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transform: translateZ(45px);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.55), transparent 42%),
+    radial-gradient(circle at 50% 60%, rgba(var(--accent), 0.95), rgba(var(--accent), 0.35) 70%);
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.45),
+    0 0 0 4px rgba(255, 255, 255, 0.06),
+    0 0 24px rgba(var(--accent), 0.45),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.heritage-tile:hover .tile-gem {
+  transform: translateZ(70px) scale(1.08);
+}
+
+.tile-icon {
+  width: 28px;
+  height: 28px;
+  color: #10211d;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.35));
+}
+
+.tile-name {
+  transform: translateZ(30px);
+  font-size: 0.9rem;
+  font-weight: 700;
   color: #fff;
   text-align: center;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.tile-tag {
+  transform: translateZ(20px);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(var(--accent), 0.95);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heritage-tile {
+    animation: none;
+  }
+
+  .tile-card,
+  .tile-gem {
+    transition: none;
+  }
 }
 
 /* Modal Styles */
@@ -513,7 +480,7 @@ const closeModal = () => {
   position: relative;
   box-shadow: 
     0 25px 50px rgba(0, 0, 0, 0.3),
-    0 0 100px rgba(139, 92, 246, 0.2);
+    0 0 100px rgba(31, 122, 107, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
@@ -524,7 +491,7 @@ const closeModal = () => {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: linear-gradient(145deg, #8b5cf6, #ec4899);
+  background: linear-gradient(145deg, #1f7a6b, #4fbdb0);
   border: none;
   color: white;
   font-size: 1.5rem;
@@ -534,12 +501,12 @@ const closeModal = () => {
   justify-content: center;
   z-index: 10;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+  box-shadow: 0 4px 15px rgba(31, 122, 107, 0.4);
 }
 
 .modal-close:hover {
   transform: rotate(90deg) scale(1.1);
-  box-shadow: 0 6px 25px rgba(139, 92, 246, 0.6);
+  box-shadow: 0 6px 25px rgba(31, 122, 107, 0.6);
 }
 
 .modal-content {
@@ -554,7 +521,7 @@ const closeModal = () => {
 }
 
 .culture-text .subtitle {
-  color: #8b5cf6;
+  color: #1f7a6b;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -568,7 +535,7 @@ const closeModal = () => {
 }
 
 .text-accent {
-  color: #ec4899;
+  color: #d97706;
 }
 
 .culture-text > p {
@@ -604,8 +571,20 @@ const closeModal = () => {
 }
 
 .culture-icon {
-  font-size: 2rem;
   flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #1f7a6b;
+  background: rgba(31, 122, 107, 0.1);
+  border: 1px solid rgba(31, 122, 107, 0.18);
+}
+
+.culture-icon svg {
+  width: 22px;
+  height: 22px;
 }
 
 .culture-item h4 {
@@ -685,7 +664,8 @@ const closeModal = () => {
 }
 
 .food-item {
-  padding: 0.75rem 1rem;
+  position: relative;
+  padding: 0.75rem 1rem 0.75rem 2.1rem;
   background: #f7fafc;
   border-radius: 8px;
   font-size: 0.9rem;
@@ -706,8 +686,20 @@ const closeModal = () => {
   }
 }
 
+.food-item::before {
+  content: '';
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f4c97a;
+  transform: translateY(-50%);
+}
+
 .food-item:hover {
-  background: #8b5cf6;
+  background: #1f7a6b;
   color: #ffffff;
   transform: translateX(5px);
 }
@@ -762,72 +754,26 @@ const closeModal = () => {
 }
 
 @media (max-width: 968px) {
-  .section-wrapper {
+  .heritage-panel {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2rem;
+    text-align: center;
   }
 
-  .trigger-title {
-    font-size: 2.5rem;
-  }
-  
-  .switch-track {
-    width: 160px;
-    height: 80px;
-  }
-  
-  .switch-thumb {
-    width: 60px;
-    height: 60px;
-  }
-
-  .culture-orbit {
-    width: 400px;
-    height: 400px;
-    --orbit-radius: 150px;
-  }
-
-  .ring-outer {
-    width: 360px;
-    height: 360px;
-  }
-
-  .ring-inner {
-    width: 260px;
-    height: 260px;
-  }
-
-  .orbit-center {
-    width: 130px;
-    height: 130px;
-  }
-
-  .orbit-center-icon {
-    font-size: 2.4rem;
-  }
-
-  .orbit-item-inner {
-    padding: 0.6rem 0.7rem;
-    min-width: 72px;
-  }
-
-  .orbit-icon {
-    font-size: 1.3rem;
-  }
-
-  .orbit-label {
-    font-size: 0.6rem;
+  .heritage-subtitle {
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .modal-content {
     padding: 2rem;
   }
-  
+
   .culture-content {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  
+
   .culture-highlights {
     grid-template-columns: 1fr;
   }
@@ -835,71 +781,33 @@ const closeModal = () => {
 
 @media (max-width: 480px) {
   .culture-discover-section {
-    padding: 3rem 1rem;
+    padding: 3.5rem 1rem;
   }
 
-  .trigger-title {
-    font-size: 1.9rem;
+  .heritage-grid {
+    gap: 0.6rem;
+    transform: rotateX(6deg);
   }
 
-  .trigger-subtitle {
-    font-size: 1rem;
-    margin-bottom: 2rem;
+  .tile-card {
+    padding: 1rem 0.35rem 0.85rem;
   }
 
-  .switch-track {
-    width: 130px;
-    height: 65px;
+  .tile-gem {
+    width: 44px;
+    height: 44px;
   }
 
-  .switch-thumb {
-    width: 48px;
-    height: 48px;
+  .tile-icon {
+    width: 22px;
+    height: 22px;
   }
 
-  .switch-icon {
-    font-size: 1.5rem;
+  .tile-name {
+    font-size: 0.75rem;
   }
 
-  .culture-orbit {
-    width: 280px;
-    height: 280px;
-    --orbit-radius: 100px;
-  }
-
-  .ring-outer {
-    width: 250px;
-    height: 250px;
-  }
-
-  .ring-inner {
-    width: 175px;
-    height: 175px;
-  }
-
-  .orbit-center {
-    width: 92px;
-    height: 92px;
-  }
-
-  .orbit-center-icon {
-    font-size: 1.7rem;
-  }
-
-  .orbit-center-label {
-    font-size: 0.55rem;
-  }
-
-  .orbit-item-inner {
-    padding: 0.4rem 0.5rem;
-    min-width: 52px;
-  }
-
-  .orbit-icon {
-    font-size: 1rem;
-  }
-
-  .orbit-label {
+  .tile-tag {
     display: none;
   }
 

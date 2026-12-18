@@ -543,59 +543,58 @@ onUnmounted(() => {
 
 /* Partner Brand Logos */
 .partner-logos-block {
-  margin-bottom: 3.5rem;
-  padding-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-top: 1.75rem;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .partner-logos-label {
   text-align: center;
   color: rgba(255, 255, 255, 0.6);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  margin: 0 0 2rem;
+  margin: 0 0 1.1rem;
 }
 
 .partner-logos-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
 }
 
 .partner-logo-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.8rem;
+  row-gap: 0.1rem;
   align-items: center;
-  gap: 0.6rem;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 18px;
-  padding: 1.75rem 2.5rem;
-  min-width: 220px;
-  transition: all 0.35s ease;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
 }
 
 .partner-logo-card:hover {
-  transform: translateY(-6px);
-  background: #ffffff;
-  border-color: rgba(244, 201, 122, 0.5);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(244, 201, 122, 0.45);
 }
 
 .partner-logo-frame {
-  width: 96px;
-  height: 96px;
+  grid-row: span 2;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-  transition: background 0.35s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
 .partner-logo-frame.dark {
@@ -604,32 +603,30 @@ onUnmounted(() => {
 }
 
 .partner-logo-img {
-  width: 78%;
-  height: 78%;
+  width: 80%;
+  height: 80%;
   object-fit: contain;
 }
 
 .partner-logo-name {
+  align-self: end;
   color: #fff;
-  font-size: 1rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  text-align: center;
-  transition: color 0.35s ease;
-}
-
-.partner-logo-card:hover .partner-logo-name {
-  color: #1c2d2a;
+  line-height: 1.25;
 }
 
 .partner-logo-role {
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 0.78rem;
-  text-align: center;
-  transition: color 0.35s ease;
+  align-self: start;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.74rem;
+  line-height: 1.35;
 }
 
-.partner-logo-card:hover .partner-logo-role {
-  color: #1f7a6b;
+@media (max-width: 1100px) {
+  .partner-logos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* Responsive */
@@ -711,14 +708,14 @@ onUnmounted(() => {
     font-size: 1.3rem;
   }
 
-  .partner-logo-card {
-    padding: 1.5rem 1.75rem;
-    min-width: 160px;
+  .partner-logos-grid {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
   }
 
   .partner-logo-frame {
-    width: 80px;
-    height: 80px;
+    width: 44px;
+    height: 44px;
   }
 }
 </style>

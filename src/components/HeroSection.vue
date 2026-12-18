@@ -7,6 +7,7 @@
         <img :src="heroImage" alt="Health Tourism Kerala" class="hero-bg-image" />
       </picture>
       <div class="hero-overlay"></div>
+      <HeroBirds />
 
       <div class="hero-particles">
         <div
@@ -81,6 +82,7 @@
 <script setup>
 import heroImage from '../assets/images/hero.png'
 import heroImageMobile from '../assets/images/hero-mobile.jpg'
+import HeroBirds from './HeroBirds.vue'
 
 const getParticleStyle = () => ({
   left: `${Math.random() * 100}%`,
